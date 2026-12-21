@@ -8,9 +8,12 @@ and why (`README.md`, opening paragraph).
 
 ![PHP Form Spam Checker](https://github.com/paulmann/PHP-Form-Spam-Checker/raw/main/assets/social-preview.png)
 
-The current release is **2.6.0** (2026-12-20, `CHANGELOG.md`, section `[2.6.0]`): security release —
-fail-closed HTTP endpoint, trusted-proxy client IP, secret strength warnings, nonce-bound JS
-challenge, PHP 8.5.14. Version 2.5 (2026-12-19, section `[2.5.0]`) fixed honeypot autofill false
+The current release is **2.6.1** (2026-12-21, `CHANGELOG.md`, section `[2.6.1]`): security release —
+41 external-audit findings (6 High, 15 Medium) closed: Host-traversal guard, canonical replay
+host, array-field visibility, SQL/XSS field coverage, untrusted HTTP-bridge context, deploy-script
+validation, rightmost XFF, URI/WAF decoding hardening; see `docs/security-audit-2026-12.md`.
+Version 2.6.0 (2026-12-20) delivered the fail-closed HTTP endpoint, trusted-proxy client IP, secret
+strength warnings, nonce-bound JS challenge and PHP 8.5.14. Version 2.5 (2026-12-19) fixed honeypot autofill false
 positives; 2.4 (2026-12-16, section `[2.4.0]`) added per-field language rules, host aliases and
 `bin/spam-doctor`; 2.3 turned an oversized body into a reject; 2.2 added the registry of rejected
 forms; 2.1 added the firewall bridge and deployment hardening:
@@ -20,6 +23,11 @@ forms; 2.1 added the firewall bridge and deployment hardening:
   authentication; `endpoint.max_body_bytes` 64 KiB and `endpoint.max_fields` 100; proxy headers are
   ignored unless `REMOTE_ADDR` is in `ip.trusted_proxies`; secrets shorter than 32 characters and
   `CHANGE-ME` are reported; JS challenge token v2 binds the challenge to a per-token nonce.
+- **External audit hardening** (2.6.1) — 41 z.ai findings (6 High, 15 Medium, 20 Low) and the
+  applicable PHP-Shield classes closed: Host/config traversal, canonical replay host, array-field
+  visibility, SQL/XSS field coverage (ignoring `fields.exclude`), untrusted HTTP-bridge context,
+  deploy-script validation, rightmost XFF hop, URI/WAF decoding, placeholder secrets and state
+  permissions; full report in `docs/security-audit-2026-12.md`.
 - **Autofill-safe honeypot** (2.5.0) — `Honeypot::secret()` falls back to `time_trap.secret`, so a
   site that signs time-trap tokens renders the rotating `_hp_<12 hex>` field and runs
   `dynamic_honeypot` by default; `website` moved from the rendered `honeypot.fields` to the
@@ -96,6 +104,7 @@ The upstream documents remain authoritative:
 | [docs/INTEGRATION.md](https://github.com/paulmann/PHP-Form-Spam-Checker/blob/main/docs/INTEGRATION.md) | wiring guide (also available in Russian) |
 | [docs/MIGRATION-1-to-2.md](https://github.com/paulmann/PHP-Form-Spam-Checker/blob/main/docs/MIGRATION-1-to-2.md) | 1.x compatibility and rollback |
 | [SECURITY.md](https://github.com/paulmann/PHP-Form-Spam-Checker/blob/main/SECURITY.md) | security model, network egress, secrets |
+| [docs/security-audit-2026-12.md](https://github.com/paulmann/PHP-Form-Spam-Checker/blob/main/docs/security-audit-2026-12.md) | 2026-12 audit, PHP-Shield cross-check, residual backlog |
 | [CHANGELOG.md](https://github.com/paulmann/PHP-Form-Spam-Checker/blob/main/CHANGELOG.md) | release notes |
 
 ## Project links
